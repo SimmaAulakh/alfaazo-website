@@ -16,6 +16,7 @@ export type StorePlacement =
   | "hero"
   | "home_cta"
   | "post_inline"
+  | "post_closing"
   | "post_sticky"
   | "app_page"
   | "pricing_page"

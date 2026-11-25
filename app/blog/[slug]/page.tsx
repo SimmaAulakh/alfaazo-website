@@ -8,6 +8,7 @@ import { getAuthorByName } from "@/lib/authors";
 import { extractFaqs, splitForInlineCta, stripHtml } from "@/lib/postContent";
 import InlineAppCta from "@/components/blog/InlineAppCta";
 import StickyAppBar from "@/components/blog/StickyAppBar";
+import ClosingAppCta from "@/components/blog/ClosingAppCta";
 
 export const revalidate = 300;
 
@@ -102,8 +103,18 @@ export default async function BlogPost({
   const post = await getPostBySlug(slug);
   if (!post) notFound();
 
-  const allRecent = await getRecentPosts(4);
-  const relatedPosts = allRecent.filter((p) => p.slug !== slug).slice(0, 3);
+  // "Keep learning": the post's own curated links first (post.related, moved
+  // out of the body HTML in Nov 2026), topped up with recent posts so the
+  // section is never shorter than three cards.
+  const curated = (post.related ?? []).filter((r) => r.slug !== slug);
+  const allRecent = await getRecentPosts(6);
+  const fill = allRecent
+    .filter((p) => p.slug !== slug && !curated.some((r) => r.slug === p.slug))
+    .slice(0, Math.max(0, 3 - curated.length));
+  const relatedPosts: { slug: string; title: string; tag?: string; excerpt?: string }[] = [
+    ...curated.map((r) => ({ slug: r.slug, title: r.title })),
+    ...fill,
+  ];
   const authorInfo = getAuthorByName(post.author);
 
   const articleJsonLd = {
@@ -199,7 +210,11 @@ export default async function BlogPost({
   const PITCH = /apps\.apple\.com|play\.google\.com|href="\/(?:app|pricing)(?:[\/"#?])/g;
   const storeLinkCount = (post.content.match(PITCH) ?? []).length;
   const pitchesEarly = split ? new RegExp(PITCH.source).test(split[0]) : false;
-  const contentParts = split && storeLinkCount <= 2 && !pitchesEarly ? split : null;
+  // bodyVersion 2 bodies no longer carry the closing CTA's two store links, so
+  // any pitch link left in the body means the post already sells the app.
+  const pitchesInBody =
+    post.bodyVersion === 2 ? storeLinkCount >= 1 : storeLinkCount > 2;
+  const contentParts = split && !pitchesInBody && !pitchesEarly ? split : null;
 
   return (
     <div className="min-h-screen bg-cream">
@@ -294,6 +309,12 @@ export default async function BlogPost({
               </>
             )}
           </div>
+          {post.disclosure && (
+            <p className="mt-3 mb-0 text-[0.78rem] text-warm-brown/50">
+              Disclosure: Alfaazo is our app. Other apps and prices are checked on
+              the date given in the article.
+            </p>
+          )}
         </div>
 
         {/* Quick answer (decision posts) or excerpt summary. The quick answer is
@@ -338,12 +359,24 @@ export default async function BlogPost({
           />
         )}
 
-        {/* Related Posts */}
+        {/* Legacy bodies (bodyVersion undefined) still end with their own
+            closing CTA paragraph; migrated bodies get the component instead,
+            so a deploy before the migration changes nothing on those pages. */}
+        {post.bodyVersion === 2 && (
+          <ClosingAppCta
+            slug={slug}
+            tag={post.tag}
+            heading={post.ctaHeading}
+            lead={post.ctaLead}
+          />
+        )}
+
+        {/* Keep learning: curated links + recent posts */}
         {relatedPosts.length > 0 && (
           <div className="mt-16 pt-10 border-t border-primary/12">
-            <h3 className="font-heading text-[1.3rem] font-bold text-primary-dark mb-6">
-              Keep reading
-            </h3>
+            <h2 className="font-heading text-[1.3rem] font-bold text-primary-dark mb-6">
+              Keep learning Punjabi
+            </h2>
             <div className="grid gap-4">
               {relatedPosts.map((rp) => (
                 <Link
@@ -353,15 +386,19 @@ export default async function BlogPost({
                 >
                   <div className="flex items-start justify-between gap-4">
                     <div>
-                      <span className="inline-block px-2 py-0.5 rounded-full bg-primary/10 text-[0.65rem] font-semibold text-primary uppercase tracking-[0.05em] mb-2">
-                        {rp.tag}
-                      </span>
-                      <h4 className="text-[0.95rem] font-semibold text-ink group-hover:text-primary transition-colors leading-snug">
+                      {rp.tag && (
+                        <span className="inline-block px-2 py-0.5 rounded-full bg-primary/10 text-[0.65rem] font-semibold text-primary uppercase tracking-[0.05em] mb-2">
+                          {rp.tag}
+                        </span>
+                      )}
+                      <h3 className="text-[0.95rem] font-semibold text-ink group-hover:text-primary transition-colors leading-snug m-0">
                         {rp.title}
-                      </h4>
-                      <p className="text-[0.8rem] text-warm-brown/50 mt-1 line-clamp-1">
-                        {rp.excerpt}
-                      </p>
+                      </h3>
+                      {rp.excerpt && (
+                        <p className="text-[0.8rem] text-warm-brown/50 mt-1 line-clamp-1">
+                          {rp.excerpt}
+                        </p>
+                      )}
                     </div>
                     <span className="text-primary/40 group-hover:text-primary group-hover:translate-x-1 transition-all mt-2 text-lg shrink-0">
                       →

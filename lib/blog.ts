@@ -26,6 +26,17 @@ export interface BlogPost {
   /** 40–70 word direct answer to the title's question, shown in a "Quick answer" box
    *  above the body in place of the excerpt box, and listed in llms-full.txt. Plain text. */
   quickAnswer?: string;
+  /** Curated "Keep learning" links, rendered by the post page (moved out of the
+   *  body HTML in Nov 2026 so one sentence no longer repeats across 100 posts).
+   *  `blurb` is kept for reference but not rendered. */
+  related?: { slug: string; title: string; blurb?: string }[];
+  /** Closing app CTA copy, rendered by ClosingAppCta instead of living in the body. */
+  ctaHeading?: string;
+  ctaLead?: string;
+  /** Post pitches Alfaazo in its body; shows the disclosure line under the byline. */
+  disclosure?: boolean;
+  /** 2 = Keep-learning block and closing CTA have been migrated out of `content`. */
+  bodyVersion?: number;
   tag: string;
   readTime: string;
   author: string;
