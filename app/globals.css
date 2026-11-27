@@ -21,6 +21,7 @@
   --font-sans: var(--font-dm-sans);
   --font-heading: var(--font-playfair-display);
   --font-urdu: var(--font-noto-nastaliq-urdu);
+  --font-gurmukhi: var(--font-noto-sans-gurmukhi);
 
   /* Admin console (/admin). Neutral chrome + the app's brand purple for
      navigation and controls; data marks use the validated dataviz blue. */
@@ -379,4 +380,223 @@ body {
 .prose-alfaazo .store-buttons a {
   text-decoration: none;
   font-weight: inherit;
+}
+
+/* ---- Post layout v2 (Nov 2026): richer reading layout. Scoped to .layout-v2 so the
+   legacy layout is untouched until every post is switched over. ---- */
+.layout-v2 .prose-alfaazo {
+  font-family: var(--font-sans), var(--font-gurmukhi), "DM Sans", sans-serif;
+}
+.layout-v2 .prose-alfaazo p {
+  font-size: 1.04rem;
+  line-height: 1.8;
+  color: color-mix(in srgb, var(--color-ink) 88%, transparent);
+}
+/* The opening paragraph carries the answer; set it a step larger. */
+.layout-v2 .prose-alfaazo:first-of-type > p:first-child {
+  font-size: 1.18rem;
+  line-height: 1.7;
+  color: var(--color-ink);
+}
+.layout-v2 .prose-alfaazo h2 {
+  font-size: 1.65rem;
+  margin-top: 3.25rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid color-mix(in srgb, var(--color-primary) 12%, transparent);
+  position: relative;
+}
+.layout-v2 .prose-alfaazo h2::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 2.5rem;
+  height: 3px;
+  background: var(--color-primary);
+  border-radius: 2px;
+}
+.layout-v2 .prose-alfaazo h2 + p,
+.layout-v2 .prose-alfaazo h3 + p {
+  margin-top: 0;
+}
+.layout-v2 .prose-alfaazo em {
+  color: var(--color-primary-dark);
+}
+.layout-v2 .prose-alfaazo li {
+  color: color-mix(in srgb, var(--color-ink) 88%, transparent);
+}
+
+/* Tables: card look, and stacked rows on phones. */
+.layout-v2 .prose-alfaazo table {
+  font-size: 0.92rem;
+  margin: 1.5rem 0 2rem;
+  border: 1px solid color-mix(in srgb, var(--color-primary) 10%, transparent);
+  border-radius: 14px;
+  overflow: hidden;
+  background: color-mix(in srgb, white 55%, transparent);
+}
+.layout-v2 .prose-alfaazo thead {
+  background: color-mix(in srgb, var(--color-primary) 7%, transparent);
+}
+.layout-v2 .prose-alfaazo th {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border-bottom: 1px solid color-mix(in srgb, var(--color-primary) 15%, transparent);
+}
+.layout-v2 .prose-alfaazo td {
+  color: color-mix(in srgb, var(--color-ink) 85%, transparent);
+  vertical-align: top;
+}
+.layout-v2 .prose-alfaazo tbody tr:last-child td {
+  border-bottom: 0;
+}
+@media (max-width: 640px) {
+  .layout-v2 .prose-alfaazo table,
+  .layout-v2 .prose-alfaazo tbody,
+  .layout-v2 .prose-alfaazo td {
+    display: block;
+    width: 100%;
+    overflow: visible;
+  }
+  .layout-v2 .prose-alfaazo thead {
+    display: none;
+  }
+  .layout-v2 .prose-alfaazo table {
+    border: 0;
+    background: transparent;
+    border-radius: 0;
+  }
+  /* Each row becomes a card: the first cell is the card's title across the top,
+     the remaining cells sit in a two-column grid underneath, so a 50-word list
+     stays scannable instead of becoming 50 tall stacks. */
+  .layout-v2 .prose-alfaazo tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border: 1px solid color-mix(in srgb, var(--color-primary) 10%, transparent);
+    border-radius: 14px;
+    background: color-mix(in srgb, white 60%, transparent);
+    overflow: hidden;
+    margin-bottom: 0.65rem;
+  }
+  .layout-v2 .prose-alfaazo td {
+    border-bottom: 0;
+    border-top: 1px dashed color-mix(in srgb, var(--color-primary) 10%, transparent);
+    padding: 0.5rem 0.9rem 0.55rem;
+  }
+  .layout-v2 .prose-alfaazo td:nth-child(odd):not(:first-child) {
+    border-right: 1px dashed color-mix(in srgb, var(--color-primary) 10%, transparent);
+  }
+  .layout-v2 .prose-alfaazo td:first-child {
+    grid-column: 1 / -1;
+    border-top: 0;
+    background: color-mix(in srgb, var(--color-primary) 5%, transparent);
+    font-weight: 600;
+    color: var(--color-primary-dark);
+    padding: 0.6rem 0.9rem;
+  }
+  .layout-v2 .prose-alfaazo td:only-child,
+  .layout-v2 .prose-alfaazo td:last-child:nth-child(even) {
+    grid-column: 1 / -1;
+  }
+  .layout-v2 .prose-alfaazo td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 0.66rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--color-primary);
+    margin-bottom: 0.15rem;
+  }
+  .layout-v2 .prose-alfaazo td[data-label=""]::before {
+    display: none;
+  }
+}
+
+/* Phrase cards: <div class="phrase-list"><div class="phrase"><span class="gm">ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ</span>
+   <span class="tr">sat sri akaal</span><span class="en">hello</span></div>…</div> */
+.layout-v2 .phrase-list {
+  display: grid;
+  gap: 0.75rem;
+  margin: 1.5rem 0 2rem;
+}
+@media (min-width: 640px) {
+  .layout-v2 .phrase-list {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  }
+}
+.layout-v2 .phrase {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 1.1rem 1.2rem 1rem;
+  border-radius: 16px;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--color-primary) 7%, white) 0%, var(--color-light-sand) 100%);
+  border: 1px solid color-mix(in srgb, var(--color-primary) 12%, transparent);
+}
+.layout-v2 .phrase .gm {
+  font-family: var(--font-gurmukhi), var(--font-sans), sans-serif;
+  font-size: 1.7rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--color-primary-dark);
+}
+.layout-v2 .phrase .ur {
+  font-family: var(--font-urdu), serif;
+  font-size: 1.45rem;
+  line-height: 2;
+  direction: rtl;
+  text-align: right;
+  color: var(--color-primary-dark);
+}
+.layout-v2 .phrase .tr {
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--color-warm-brown);
+}
+.layout-v2 .phrase .en {
+  font-size: 0.86rem;
+  color: color-mix(in srgb, var(--color-warm-brown) 70%, transparent);
+}
+
+/* Callouts: <aside class="note">…</aside> and <aside class="mistake">…</aside> */
+.layout-v2 .prose-alfaazo aside.note,
+.layout-v2 .prose-alfaazo aside.mistake {
+  margin: 1.75rem 0;
+  padding: 1.1rem 1.25rem 1rem 1.25rem;
+  border-radius: 14px;
+  border-left: 4px solid var(--color-soft-gold);
+  background: color-mix(in srgb, var(--color-soft-gold) 12%, white);
+}
+.layout-v2 .prose-alfaazo aside.mistake {
+  border-left-color: var(--color-streak-orange);
+  background: color-mix(in srgb, var(--color-blush) 55%, white);
+}
+.layout-v2 .prose-alfaazo aside::before {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 0.35rem;
+  color: color-mix(in srgb, var(--color-soft-gold) 70%, var(--color-warm-brown));
+}
+.layout-v2 .prose-alfaazo aside.note::before {
+  content: "Worth remembering";
+}
+.layout-v2 .prose-alfaazo aside.mistake::before {
+  content: "Common mistake";
+  color: var(--color-streak-orange);
+}
+.layout-v2 .prose-alfaazo aside p {
+  margin: 0;
+  font-size: 0.98rem;
+}
+.layout-v2 .prose-alfaazo aside p + p {
+  margin-top: 0.5rem;
+}
+
+/* Jump-link targets clear the sticky nav. */
+.layout-v2 .prose-alfaazo h2[id] {
+  scroll-margin-top: 6rem;
 }

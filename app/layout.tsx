@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { Playfair_Display, DM_Sans, Noto_Nastaliq_Urdu } from "next/font/google";
+import { Playfair_Display, DM_Sans, Noto_Nastaliq_Urdu, Noto_Sans_Gurmukhi } from "next/font/google";
 import "./globals.css";
 import { mobileApplicationJsonLd } from "@/lib/appFacts";
 
@@ -12,6 +12,14 @@ const playfair = Playfair_Display({
 const dmSans = DM_Sans({
   variable: "--font-dm-sans",
   subsets: ["latin"],
+});
+
+// Gurmukhi glyphs fall through DM Sans to this face, so Punjabi words in the
+// body and the phrase cards render in a matching, properly hinted script font.
+const notoGurmukhi = Noto_Sans_Gurmukhi({
+  variable: "--font-noto-sans-gurmukhi",
+  subsets: ["gurmukhi"],
+  weight: ["400", "500", "600", "700"],
 });
 
 const notoNastaliq = Noto_Nastaliq_Urdu({
@@ -164,7 +172,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${playfair.variable} ${dmSans.variable} ${notoNastaliq.variable} antialiased`}
+      className={`${playfair.variable} ${dmSans.variable} ${notoNastaliq.variable} ${notoGurmukhi.variable} antialiased`}
     >
       <head>
         <script

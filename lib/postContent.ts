@@ -58,3 +58,59 @@ export function splitForInlineCta(html: string): [string, string] | null {
   }
   return null;
 }
+
+// ---- Layout helpers (added Nov 2026 for the richer post layout) ----
+
+const slugifyHeading = (text: string) =>
+  text
+    .toLowerCase()
+    .replace(/&[a-z]+;|&#\d+;/g, " ")
+    .replace(/[^a-z0-9਀-੿]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 60) || "section";
+
+/** Adds an id to every <h2> (unique, slugified from its text) and returns the
+ *  headings in order, for an in-page table of contents and jump links. H2s that
+ *  already carry an id keep it. */
+export function addHeadingIds(html: string): {
+  html: string;
+  headings: { id: string; text: string }[];
+} {
+  const seen = new Map<string, number>();
+  const headings: { id: string; text: string }[] = [];
+  const out = html.replace(/<h2(\s[^>]*)?>([\s\S]*?)<\/h2>/gi, (whole, attrs: string | undefined, inner: string) => {
+    const text = stripHtml(inner);
+    const existing = attrs?.match(/\bid="([^"]+)"/)?.[1];
+    let id = existing ?? slugifyHeading(text);
+    if (!existing) {
+      const n = seen.get(id) ?? 0;
+      seen.set(id, n + 1);
+      if (n) id = `${id}-${n + 1}`;
+    }
+    headings.push({ id, text });
+    return existing ? whole : `<h2 id="${id}"${attrs ?? ""}>${inner}</h2>`;
+  });
+  return { html: out, headings };
+}
+
+/** Copies each table's column header onto its cells as data-label, so CSS can
+ *  stack the rows as cards on narrow screens while the <table> markup (and what
+ *  crawlers read) stays exactly the same. */
+export function labelTableCells(html: string): string {
+  return html.replace(/<table[\s\S]*?<\/table>/gi, (table) => {
+    const headRow = table.match(/<thead[\s\S]*?<\/thead>/i)?.[0] ?? table.match(/<tr[\s\S]*?<\/tr>/i)?.[0] ?? "";
+    const labels = [...headRow.matchAll(/<th[^>]*>([\s\S]*?)<\/th>/gi)].map((m) =>
+      stripHtml(m[1]).replace(/"/g, "&quot;")
+    );
+    if (!labels.length) return table;
+    return table.replace(/<tr[\s\S]*?<\/tr>/gi, (row) => {
+      if (/<th[\s>]/i.test(row)) return row;
+      let i = 0;
+      return row.replace(/<td(\s[^>]*)?>/gi, (cell, attrs: string | undefined) => {
+        const label = labels[i++] ?? "";
+        if (!label || /data-label=/.test(attrs ?? "")) return cell;
+        return `<td data-label="${label}"${attrs ?? ""}>`;
+      });
+    });
+  });
+}

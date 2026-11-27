@@ -5,10 +5,13 @@ import Footer from "@/components/Footer";
 import { notFound } from "next/navigation";
 import { getAllSlugs, getPostBySlug, getRecentPosts } from "@/lib/blog";
 import { getAuthorByName } from "@/lib/authors";
-import { extractFaqs, splitForInlineCta, stripHtml } from "@/lib/postContent";
+import { addHeadingIds, extractFaqs, labelTableCells, splitForInlineCta, stripHtml } from "@/lib/postContent";
 import InlineAppCta from "@/components/blog/InlineAppCta";
 import StickyAppBar from "@/components/blog/StickyAppBar";
 import ClosingAppCta from "@/components/blog/ClosingAppCta";
+import TableOfContents from "@/components/blog/TableOfContents";
+import KeyFacts from "@/components/blog/KeyFacts";
+import AuthorBox from "@/components/blog/AuthorBox";
 
 export const revalidate = 300;
 
@@ -102,6 +105,12 @@ export default async function BlogPost({
   const { slug } = await params;
   const post = await getPostBySlug(slug);
   if (!post) notFound();
+
+  // Layout v2 (Nov 2026): heading ids feed the in-page contents, and table cells
+  // carry their column name so phones can stack rows as cards. Both are plain
+  // HTML attributes; the text crawlers read is unchanged.
+  const withIds = addHeadingIds(post.content);
+  const bodyHtml = labelTableCells(withIds.html);
 
   // "Keep learning": the post's own curated links first (post.related, moved
   // out of the body HTML in Nov 2026), topped up with recent posts so the
@@ -206,7 +215,7 @@ export default async function BlogPost({
   // pieces, with store links before the split point or beyond the usual closing
   // pair) don't get a second card: it read as promotional stacking. Links to
   // the site's own /app and /pricing fact pages count as pitches too.
-  const split = splitForInlineCta(post.content);
+  const split = splitForInlineCta(bodyHtml);
   const PITCH = /apps\.apple\.com|play\.google\.com|href="\/(?:app|pricing)(?:[\/"#?])/g;
   const storeLinkCount = (post.content.match(PITCH) ?? []).length;
   const pitchesEarly = split ? new RegExp(PITCH.source).test(split[0]) : false;
@@ -224,7 +233,7 @@ export default async function BlogPost({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
       />
-      <article className="max-w-[720px] mx-auto px-6 md:px-10 py-32">
+      <article className="layout-v2 max-w-[720px] mx-auto px-6 md:px-10 py-32">
         {/* Breadcrumb */}
         <nav aria-label="Breadcrumb" className="mb-6">
           <ol className="flex items-center gap-2 text-[0.78rem] text-warm-brown/40">
@@ -339,6 +348,9 @@ export default async function BlogPost({
           )
         )}
 
+        <KeyFacts facts={post.keyFacts} />
+        <TableOfContents headings={withIds.headings} />
+
         {/* Blog Content */}
         {contentParts ? (
           <>
@@ -355,9 +367,11 @@ export default async function BlogPost({
         ) : (
           <div
             className="prose-alfaazo"
-            dangerouslySetInnerHTML={{ __html: post.content }}
+            dangerouslySetInnerHTML={{ __html: bodyHtml }}
           />
         )}
+
+        <AuthorBox author={authorInfo} />
 
         {/* Legacy bodies (bodyVersion undefined) still end with their own
             closing CTA paragraph; migrated bodies get the component instead,

@@ -37,6 +37,9 @@ export interface BlogPost {
   disclosure?: boolean;
   /** 2 = Keep-learning block and closing CTA have been migrated out of `content`. */
   bodyVersion?: number;
+  /** Two to four headline figures shown as tiles under the quick answer, each with
+   *  its source or check date, e.g. { value: "36.98%", label: "of Pakistan speaks Punjabi", note: "2023 census" }. */
+  keyFacts?: { value: string; label: string; note?: string }[];
   tag: string;
   readTime: string;
   author: string;
