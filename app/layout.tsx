@@ -1,12 +1,19 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { Playfair_Display, DM_Sans, Noto_Nastaliq_Urdu, Noto_Sans_Gurmukhi } from "next/font/google";
+import { Playfair_Display, DM_Sans, Inter, Noto_Nastaliq_Urdu, Noto_Sans_Gurmukhi } from "next/font/google";
 import "./globals.css";
 import { mobileApplicationJsonLd } from "@/lib/appFacts";
 
 const playfair = Playfair_Display({
   variable: "--font-playfair-display",
   subsets: ["latin"],
+});
+
+// Blog headings only: the closest open face to the grotesk Medium sets its titles in.
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin"],
+  weight: ["600", "700", "800"],
 });
 
 const dmSans = DM_Sans({
@@ -172,7 +179,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${playfair.variable} ${dmSans.variable} ${notoNastaliq.variable} ${notoGurmukhi.variable} antialiased`}
+      className={`${playfair.variable} ${dmSans.variable} ${inter.variable} ${notoNastaliq.variable} ${notoGurmukhi.variable} antialiased`}
     >
       <head>
         <script

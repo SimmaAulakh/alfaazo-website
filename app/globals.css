@@ -22,6 +22,7 @@
   --font-heading: var(--font-playfair-display);
   --font-urdu: var(--font-noto-nastaliq-urdu);
   --font-gurmukhi: var(--font-noto-sans-gurmukhi);
+  --font-blog-heading: var(--font-inter);
 
   /* Admin console (/admin). Neutral chrome + the app's brand purple for
      navigation and controls; data marks use the validated dataviz blue. */
@@ -627,14 +628,15 @@ body {
 .blog-type .prose-alfaazo h1,
 .blog-type .prose-alfaazo h2,
 .blog-type .prose-alfaazo h3 {
-  font-family: var(--font-sans), var(--font-gurmukhi), "DM Sans", sans-serif;
-  letter-spacing: -0.015em;
+  font-family: var(--font-blog-heading), var(--font-gurmukhi), "Inter", "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: -0.02em;
 }
 .blog-type .font-black {
-  font-weight: 800;
+  font-weight: 700;
+  letter-spacing: -0.025em;
 }
 .blog-type .prose-alfaazo h1 {
-  font-weight: 800;
+  font-weight: 700;
 }
 .blog-type .prose-alfaazo h2,
 .blog-type .prose-alfaazo h3 {
