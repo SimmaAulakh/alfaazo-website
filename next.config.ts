@@ -56,6 +56,10 @@ const nextConfig: NextConfig = {
       { source: "/blog/importance-of-learning-punjabi-language-in-2026", destination: "/blog/why-learn-punjabi-in-2026", permanent: true },
       { source: "/blog/unlocking-the-charm-of-punjabi-top-10-essential-phrases-for-beginners", destination: "/blog/mastering-the-basics-common-punjabi-phrases-for-daily-use", permanent: true },
       { source: "/blog/unlocking-the-richness-of-punjabi-top-10-common-phrases-for-beginners", destination: "/blog/mastering-the-basics-common-punjabi-phrases-for-daily-use", permanent: true },
+      // Nov 2026: two overlapping "learn Punjabi" guides folded into the start-here pillar so one
+      // URL carries the head terms. Both are unpublished in Firestore.
+      { source: "/blog/learn-punjabi-for-beginners-where-to-start", destination: "/blog/learn-punjabi-start-here", permanent: true },
+      { source: "/blog/learn-punjabi-in-2026", destination: "/blog/learn-punjabi-start-here", permanent: true },
       // Mistyped/shortened variants of the Duolingo post that Google had indexed as 404s.
       { source: "/blog/does-duolingo-teach-punjabi", destination: "/blog/does-duolingo-teach-punjabi-best-alternatives", permanent: true },
       { source: "/blog/does-duolingo-teach-punjabi-alternative", destination: "/blog/does-duolingo-teach-punjabi-best-alternatives", permanent: true },
