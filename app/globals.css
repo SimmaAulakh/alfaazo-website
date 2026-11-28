@@ -600,3 +600,22 @@ body {
 .layout-v2 .prose-alfaazo h2[id] {
   scroll-margin-top: 6rem;
 }
+
+/* Chart figures inside posts (alphabet, numbers): full width, soft frame, caption below. */
+.layout-v2 .prose-alfaazo figure.chart {
+  margin: 2rem 0;
+}
+.layout-v2 .prose-alfaazo figure.chart img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+  border: 1px solid color-mix(in oklab, var(--color-primary) 12%, transparent);
+  background: #fff;
+}
+.layout-v2 .prose-alfaazo figure.chart figcaption {
+  margin-top: 0.75rem;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: color-mix(in oklab, var(--color-warm-brown) 80%, transparent);
+}
