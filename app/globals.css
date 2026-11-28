@@ -619,3 +619,24 @@ body {
   line-height: 1.5;
   color: color-mix(in oklab, var(--color-warm-brown) 80%, transparent);
 }
+
+/* Blog typography (Nov 2026): Playfair Display at heavy weights was hard to read as post titles and
+   section headings, so every heading under the blog, tag and author pages uses the sans face instead.
+   Marketing pages keep Playfair. */
+.blog-type .font-heading,
+.blog-type .prose-alfaazo h1,
+.blog-type .prose-alfaazo h2,
+.blog-type .prose-alfaazo h3 {
+  font-family: var(--font-sans), var(--font-gurmukhi), "DM Sans", sans-serif;
+  letter-spacing: -0.015em;
+}
+.blog-type .font-black {
+  font-weight: 800;
+}
+.blog-type .prose-alfaazo h1 {
+  font-weight: 800;
+}
+.blog-type .prose-alfaazo h2,
+.blog-type .prose-alfaazo h3 {
+  font-weight: 700;
+}

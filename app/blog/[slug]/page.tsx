@@ -226,7 +226,7 @@ export default async function BlogPost({
   const contentParts = split && !pitchesInBody && !pitchesEarly ? split : null;
 
   return (
-    <div className="min-h-screen bg-cream">
+    <div className="blog-type min-h-screen bg-cream">
       <Nav />
       <StickyAppBar slug={slug} />
       <script

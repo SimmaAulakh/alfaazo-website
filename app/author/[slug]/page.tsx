@@ -74,7 +74,7 @@ export default async function AuthorPage({
   };
 
   return (
-    <div className="min-h-screen bg-cream">
+    <div className="blog-type min-h-screen bg-cream">
       <Nav />
       <script
         type="application/ld+json"
