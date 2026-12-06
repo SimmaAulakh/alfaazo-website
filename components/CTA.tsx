@@ -1,6 +1,6 @@
 "use client";
 
-import { trackStoreClick } from "@/lib/analytics";
+import { storeUrl, trackStoreClick } from "@/lib/analytics";
 
 export default function CTA() {
   return (
@@ -33,7 +33,7 @@ export default function CTA() {
             <div className="flex flex-col items-center gap-5">
               <div className="flex gap-3 flex-wrap justify-center">
                 <a
-                  href="https://apps.apple.com/us/app/alfaazo-learn-punjabi/id6759987308"
+                  href={storeUrl("app_store", { placement: "home_cta" })}
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() =>
@@ -55,7 +55,7 @@ export default function CTA() {
                 </a>
 
                 <a
-                  href="https://play.google.com/store/apps/details?id=com.alfaazo.app"
+                  href={storeUrl("play_store", { placement: "home_cta" })}
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() =>

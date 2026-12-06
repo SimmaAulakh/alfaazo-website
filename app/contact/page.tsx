@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import ContactForm from "./ContactForm";
+import { storeUrl } from "@/lib/analytics";
 
 export const metadata: Metadata = {
   title: "Contact Us",
@@ -113,7 +114,7 @@ export default function ContactPage() {
             Want to try Alfaazo?
           </p>
           <a
-            href="https://apps.apple.com/us/app/alfaazo-learn-punjabi/id6759987308"
+            href={storeUrl("app_store", { placement: "contact_page" })}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-block px-8 py-3 rounded-2xl bg-primary text-white no-underline font-semibold text-[0.95rem] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_8px_30px_rgba(103,58,183,0.35)]"

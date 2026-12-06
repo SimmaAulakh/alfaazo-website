@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { storeUrl } from "@/lib/analytics";
 
 export const metadata: Metadata = {
   title: "About Alfaazo: the Punjabi App and Who Builds It",
@@ -90,7 +91,7 @@ export default function AboutPage() {
             </a>
             . Free to download on{" "}
             <a
-              href="https://apps.apple.com/us/app/alfaazo-learn-punjabi/id6759987308"
+              href={storeUrl("app_store", { placement: "about_page" })}
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -98,7 +99,7 @@ export default function AboutPage() {
             </a>{" "}
             and{" "}
             <a
-              href="https://play.google.com/store/apps/details?id=com.alfaazo.app"
+              href={storeUrl("play_store", { placement: "about_page" })}
               target="_blank"
               rel="noopener noreferrer"
             >

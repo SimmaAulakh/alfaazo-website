@@ -70,7 +70,7 @@ export default function InlineAppCta({
         </div>
         <div className="flex flex-col items-start sm:items-end gap-2 shrink-0">
           <a
-            href={primary ? storeUrl(primary) : "/#download"}
+            href={primary ? storeUrl(primary, { placement: "post_inline", slug }) : "/#download"}
             {...(primary ? { target: "_blank", rel: "noopener noreferrer" } : {})}
             onClick={() =>
               primary &&
@@ -82,7 +82,7 @@ export default function InlineAppCta({
           </a>
           {secondary && (
             <a
-              href={storeUrl(secondary)}
+              href={storeUrl(secondary, { placement: "post_inline", slug })}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() =>

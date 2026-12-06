@@ -125,7 +125,7 @@ export default function Nav() {
       ? isHomepage
         ? "#download"
         : "/#download"
-      : storeUrl(store);
+      : storeUrl(store, { placement: "nav" });
   const appLinkProps = store
     ? { target: "_blank", rel: "noopener noreferrer" }
     : {};

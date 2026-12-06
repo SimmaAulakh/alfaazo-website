@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { trackStoreClick } from "@/lib/analytics";
+import { storeUrl, trackStoreClick } from "@/lib/analytics";
 
 // Framed app screenshots from the design kit (transparent corners, 640×1356 web copies).
 const SCREENS = {
@@ -83,7 +83,7 @@ export default function Hero() {
           {/* Download buttons */}
           <div id="download" className="flex gap-3 flex-wrap">
             <a
-              href="https://apps.apple.com/us/app/alfaazo-learn-punjabi/id6759987308"
+              href={storeUrl("app_store", { placement: "hero" })}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() =>
@@ -107,7 +107,7 @@ export default function Hero() {
             </a>
 
             <a
-              href="https://play.google.com/store/apps/details?id=com.alfaazo.app"
+              href={storeUrl("play_store", { placement: "hero" })}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() =>

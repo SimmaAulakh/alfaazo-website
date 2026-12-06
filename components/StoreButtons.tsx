@@ -1,8 +1,7 @@
 "use client";
 
 import {
-  APP_STORE_URL,
-  PLAY_STORE_URL,
+  storeUrl,
   trackStoreClick,
   type StorePlacement,
 } from "@/lib/analytics";
@@ -23,7 +22,7 @@ export default function StoreButtons({
   return (
     <div className={`store-buttons flex gap-3 flex-wrap ${className}`}>
       <a
-        href={APP_STORE_URL}
+        href={storeUrl("app_store", { placement })}
         target="_blank"
         rel="noopener noreferrer"
         onClick={() => trackStoreClick({ placement, store: "app_store" })}
@@ -40,7 +39,7 @@ export default function StoreButtons({
         </span>
       </a>
       <a
-        href={PLAY_STORE_URL}
+        href={storeUrl("play_store", { placement })}
         target="_blank"
         rel="noopener noreferrer"
         onClick={() => trackStoreClick({ placement, store: "play_store" })}

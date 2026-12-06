@@ -73,7 +73,7 @@ export default function ClosingAppCta({
         {stores.map((store, i) => (
           <a
             key={store}
-            href={storeUrl(store)}
+            href={storeUrl(store, { placement: "post_closing", slug })}
             target="_blank"
             rel="noopener noreferrer"
             onClick={() =>

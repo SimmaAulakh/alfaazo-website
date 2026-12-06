@@ -103,7 +103,7 @@ export default function StickyAppBar({ slug }: { slug: string }) {
           </p>
         </div>
         <a
-          href={store ? storeUrl(store) : "/#download"}
+          href={store ? storeUrl(store, { placement: "post_sticky", slug }) : "/#download"}
           {...(store ? { target: "_blank", rel: "noopener noreferrer" } : {})}
           tabIndex={visible ? 0 : -1}
           onClick={() =>
