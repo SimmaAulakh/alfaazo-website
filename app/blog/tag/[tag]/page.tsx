@@ -5,7 +5,11 @@ import Footer from "@/components/Footer";
 import { notFound } from "next/navigation";
 import { getPostsByTag, getAllTags } from "@/lib/blog";
 
-export const revalidate = 300;
+// Daily safety net only. Publishing and edits go through scripts/revalidate.mjs
+// → /api/revalidate, which regenerates exactly the pages that changed. The old
+// 5-minute timer regenerated every crawled page 288 times a day and blew through
+// Vercel's ISR-write quota (267K writes in a month, Dec 2026) for no freshness gain.
+export const revalidate = 86400;
 
 const TAG_META: Record<string, { title: string; description: string }> = {
   Beginner: {
@@ -36,7 +40,9 @@ export async function generateStaticParams() {
   return tags.map((tag) => ({ tag }));
 }
 
-export const dynamicParams = true;
+// The three tags are fixed in TAG_META; an unknown /blog/tag/* should 404 without
+// rendering (each render of a probed URL is an ISR write).
+export const dynamicParams = false;
 
 export async function generateMetadata({
   params,

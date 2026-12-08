@@ -6,7 +6,11 @@ import { notFound } from "next/navigation";
 import { AUTHORS, getAuthorBySlug } from "@/lib/authors";
 import { getAllPosts } from "@/lib/blog";
 
-export const revalidate = 300;
+// Daily safety net only. Publishing and edits go through scripts/revalidate.mjs
+// → /api/revalidate, which regenerates exactly the pages that changed. The old
+// 5-minute timer regenerated every crawled page 288 times a day and blew through
+// Vercel's ISR-write quota (267K writes in a month, Dec 2026) for no freshness gain.
+export const revalidate = 86400;
 
 export function generateStaticParams() {
   return AUTHORS.map((a) => ({ slug: a.slug }));

@@ -12,10 +12,12 @@ const latestOf = (posts: BlogPost[]) =>
     ? new Date(Math.max(...posts.map((p) => modifiedAt(p).getTime())))
     : undefined;
 
-// Served fresh on every request. Traffic here is crawlers only, and the ISR copy
-// was observed staying stale for 14h+ (new posts never appeared until a redeploy),
-// which silently delays discovery of every new post. Dynamic is the bulletproof fix.
-export const dynamic = "force-dynamic";
+// ISR with an hourly timer. /api/revalidate refreshes this path on every publish,
+// so new posts appear within seconds; the hour is only the fallback. It was
+// force-dynamic from Oct to Dec 2026 (the ISR copy once went stale for 14h before
+// on-demand revalidation existed), which ran the Firestore read on every crawler
+// hit and counted against Vercel's origin transfer.
+export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = "https://www.alfaazo.com";
