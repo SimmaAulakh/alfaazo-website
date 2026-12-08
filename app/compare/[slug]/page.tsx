@@ -37,6 +37,7 @@ export default async function ComparisonPage({ params }: { params: Promise<{ slu
   if (!c) notFound();
 
   const rating = await getAppStoreRating();
+  const checked = c.checked ?? CHECKED;
   const url = `${COMPARE_URL}/${c.slug}`;
   const rows = c.rows.map((r) => ({ ...r, alfaazo: r.alfaazo === "__RATING__" ? alfaazoRating(rating) : r.alfaazo }));
 
@@ -49,7 +50,7 @@ export default async function ComparisonPage({ params }: { params: Promise<{ slu
         url,
         name: c.title,
         description: c.description,
-        dateModified: "2026-11-12",
+        dateModified: c.checkedIso ?? "2026-11-12",
         about: { "@id": `${SITE_URL}/#app-ios` },
         isPartOf: { "@type": "WebSite", name: "Alfaazo", url: SITE_URL },
       },
@@ -95,7 +96,7 @@ export default async function ComparisonPage({ params }: { params: Promise<{ slu
         <div className="prose-alfaazo">
           <p>{c.intro}</p>
           <p className="text-[0.9rem] text-warm-brown/60">
-            <em>Disclosure: Alfaazo is our app. Facts about {c.short} come from its own pages and the US App Store, checked on {CHECKED}, and are linked at the end; if something is out of date, <Link href="/contact">tell us</Link> and we will fix it.</em>
+            <em>Disclosure: Alfaazo is our app. Facts about {c.short} come from its own pages and the US App Store, checked on {checked}, and are linked at the end; if something is out of date, <Link href="/contact">tell us</Link> and we will fix it.</em>
           </p>
 
           <StoreButtons placement="compare_page" className="not-prose my-8" />
@@ -154,7 +155,7 @@ export default async function ComparisonPage({ params }: { params: Promise<{ slu
               <li key={s.url}><a href={s.url} target="_blank" rel="noopener noreferrer">{s.label}</a></li>
             ))}
           </ul>
-          <p className="text-[0.9rem] text-warm-brown/60">Checked {CHECKED}. Prices are US list prices and vary by country and store; Alfaazo&rsquo;s current version is {APP.version}.</p>
+          <p className="text-[0.9rem] text-warm-brown/60">Checked {checked}. Prices are US list prices and vary by country and store; Alfaazo&rsquo;s current version is {APP.version}.</p>
 
           <h2>Try Alfaazo</h2>
           <p>Free to download on iPhone, iPad and Android, with {APP.free.unitsText} at no cost.</p>

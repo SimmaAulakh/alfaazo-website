@@ -27,6 +27,9 @@ export type Comparison = {
   faq: { q: string; a: string }[];
   sources: { label: string; url: string }[];
   related: { label: string; href: string }[];
+  /** Per-page check date when it differs from CHECKED (prose form and ISO for dateModified). */
+  checked?: string;
+  checkedIso?: string;
 };
 
 const ALFAAZO = {
@@ -172,17 +175,19 @@ export const COMPARISONS: Comparison[] = [
     slug: "alfaazo-vs-duolingo",
     name: "Alfaazo vs Duolingo",
     short: "Duolingo",
-    title: "Alfaazo vs Duolingo for Punjabi (2026): Duolingo Doesn't Teach It — Here's the Difference",
-    metaTitle: "Alfaazo vs Duolingo for Punjabi (2026)",
+    checked: "8 December 2026",
+    checkedIso: "2026-12-08",
+    title: "Alfaazo vs Duolingo for Punjabi (2026): only one has a Punjabi course",
+    metaTitle: "Alfaazo vs Duolingo for Punjabi (2026): Side by Side",
     description:
-      "Duolingo has no course that teaches Punjabi; its 2026 course teaches English to Punjabi speakers. How Alfaazo compares on script, audio and price.",
+      "Duolingo's only Punjabi course teaches English. Alfaazo vs Duolingo for a Punjabi learner: script, audio, free plan and price, checked 8 December 2026.",
     quickAnswer:
-      "Duolingo cannot be used to learn Punjabi: it has no course that teaches Punjabi to English speakers or anyone else. The course it launched on 7 September 2026, 'Learn English from Punjabi', teaches English to Punjabi speakers. Alfaazo is a Punjabi-only course of 112 lessons that teaches the Gurmukhi script and 1,200+ words with native audio, free to download on iOS and Android with an optional Plus plan.",
+      `Duolingo cannot be used to learn Punjabi: as of 8 December 2026 it has no course that teaches Punjabi to English speakers or anyone else. The course it launched on 7 September 2026, 'Learn English from Punjabi', teaches English to Punjabi speakers and had 108,000 learners on 8 December 2026. Alfaazo is a Punjabi-only course of ${APP.lessons} lessons that teaches the Gurmukhi script and ${APP.vocabulary} words with native audio, free to download on iOS and Android with an optional Plus plan.`,
     intro:
       "This is the comparison people search for most and the one with the shortest answer. Duolingo is the most-downloaded education app in the world and teaches 40-plus languages, but Punjabi is not one of them, so for a Punjabi learner the choice is not Duolingo versus Alfaazo but Alfaazo (or another app that teaches Punjabi) versus nothing. The table shows exactly what each app offers a Punjabi learner.",
     rows: [
       { label: "Built for", alfaazo: ALFAAZO.builtFor, other: "40+ languages for a mass audience; the most-downloaded education app" },
-      { label: "Punjabi taught", alfaazo: ALFAAZO.punjabi, other: "None. 'Learn English from Punjabi' (launched 7 September 2026) teaches English to Punjabi speakers, with instructions in Gurmukhi" },
+      { label: "Punjabi taught", alfaazo: ALFAAZO.punjabi, other: "None. 'Learn English from Punjabi' (launched 7 September 2026; 108,000 learners on 8 December 2026) teaches English to Punjabi speakers, with instructions in Gurmukhi" },
       { label: "Teaches the Gurmukhi script", alfaazo: ALFAAZO.script, other: "No (the English course assumes you already read it)" },
       { label: "Audio", alfaazo: ALFAAZO.audio, other: "Synthesised voices in most courses; not applicable for Punjabi" },
       { label: "Course size", alfaazo: ALFAAZO.size, other: "No Punjabi course" },
@@ -190,7 +195,7 @@ export const COMPARISONS: Comparison[] = [
       { label: "Paid plan", alfaazo: ALFAAZO.paid, other: "Super Duolingo subscription (removes ads and limits); price varies by country" },
       { label: "Platforms", alfaazo: ALFAAZO.platforms, other: "iOS, Android and web" },
       { label: "Maker and age", alfaazo: ALFAAZO.maker, other: "Duolingo, Inc., Pittsburgh; app since 2012" },
-      { label: "US App Store rating", alfaazo: "__RATING__", other: `4.7 from 5.58 million ratings, all languages (${CHECKED})` },
+      { label: "US App Store rating", alfaazo: "__RATING__", other: "4.7 from 5.67 million ratings, all languages (8 December 2026)" },
       { label: "Best for", alfaazo: "Anyone who wants to learn Punjabi", other: "Spanish, French, Japanese and other big languages; Punjabi speakers learning English" },
     ],
     otherBetter: [
@@ -210,8 +215,9 @@ export const COMPARISONS: Comparison[] = [
     pickAlfaazo:
       "You want to learn Punjabi. If you liked Duolingo's short daily lessons and streaks, Alfaazo's format will feel familiar; it adds the script and native audio.",
     faq: [
-      { q: "Does Duolingo have Punjabi?", a: "No. Duolingo has no course that teaches Punjabi. On 7 September 2026 it launched 'Learn English from Punjabi', which teaches English to Punjabi speakers; it does not teach Punjabi to anyone." },
-      { q: "Is there a Duolingo for Punjabi?", a: "The closest equivalents are the Punjabi-specific apps: Alfaazo (Gurmukhi-first, 112 lessons, native audio, free to download) is the most Duolingo-like in format, with short daily lessons and streaks. Ling, Pimsleur, uTalk and Mango Languages also teach Punjabi." },
+      { q: "Does Duolingo have Punjabi?", a: "No. As of 8 December 2026 Duolingo has no course that teaches Punjabi. On 7 September 2026 it launched 'Learn English from Punjabi', which teaches English to Punjabi speakers; it does not teach Punjabi to anyone." },
+      { q: "Is Punjabi on Duolingo?", a: "Only as a language you can learn from. Duolingo's course list for Punjabi (Gurmukhi) speakers shows one course, English, with 108,000 learners on 8 December 2026, and its list for English speakers has forty courses with no Punjabi among them." },
+      { q: "Is there an app like Duolingo for Punjabi?", a: `The closest in format are Alfaazo (ours: Gurmukhi-first, ${APP.lessons} lessons, native audio, free to download, short daily lessons and a streak) and Ling, which teaches Punjabi as one of about eighty languages. Pimsleur is the audio alternative; uTalk and Mango Languages also have Punjabi courses.` },
       { q: "Will Duolingo add Punjabi for English speakers?", a: "Duolingo has not announced one. It has added an English course for Punjabi speakers (2026), which suggests it has Punjabi-speaking staff and data, but no Punjabi-for-English-speakers course exists or has been scheduled." },
       { q: "Is Alfaazo free like Duolingo?", a: `Alfaazo is free to download, with ${APP.free.unitsText} available at no cost and ads between lessons, like Duolingo's free tier. Alfaazo Plus (US$${APP.plus.monthlyUsd} a month, US$${APP.plus.yearlyUsd} a year or US$${APP.plus.lifetimeUsd} lifetime) unlocks all ${APP.lessons} lessons and removes ads.` },
     ],
@@ -223,6 +229,7 @@ export const COMPARISONS: Comparison[] = [
     related: [
       { label: "Does Duolingo have Punjabi? The full story", href: "/blog/does-duolingo-teach-punjabi-best-alternatives" },
       { label: "Best apps to learn Punjabi in 2026", href: "/blog/best-app-to-learn-punjabi-2026" },
+      { label: "Which language apps have Punjabi? 17 apps checked", href: "/blog/which-language-apps-have-punjabi" },
     ],
   },
   {
