@@ -6,6 +6,15 @@ import { getPostBySlug } from "@/lib/blog";
 export const alt = "Alfaazo Blog";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
+// Cache each post's image for a day. Without a revalidate the route rendered the
+// PNG (font + logo + Firestore read) on every scraper hit, as a dynamic function.
+export const revalidate = 86400;
+// Opt into ISR without prebuilding 116 PNGs: each slug renders on first request
+// and is then served from the cache until the next revalidation.
+export function generateStaticParams(): { slug: string }[] {
+  return [];
+}
+export const dynamicParams = true;
 
 export default async function Image({
   params,
